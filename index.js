@@ -2,6 +2,7 @@ import cors from "cors";
 import "dotenv/config";
 import express from "express";
 import session from "express-session";
+import mongoose from "mongoose";
 import Hello from "./Hello.js";
 import AssignmentRoutes from "./kambaz/assignments/routes.js";
 import CourseRoutes from "./kambaz/courses/routes.js";
@@ -15,6 +16,9 @@ import QueryParameters from "./Lab5/QueryParameters.js";
 import WorkingWithArrays from "./Lab5/WorkingWithArrays.js";
 import WorkingWithObjects from "./Lab5/WorkingWithObjects.js";
 
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
+mongoose.connect(CONNECTION_STRING);
 const app = express();
 app.use(
   cors({
